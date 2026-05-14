@@ -1,0 +1,204 @@
+/* Pasha Shu Trainer — Design tokens */
+/* Editorial / clean direction. Warm cream base + ink-on-paper. */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* Typography */
+  --ff-display: 'Instrument Serif', 'Times New Roman', serif;
+  --ff-sans: 'Geist', -apple-system, system-ui, sans-serif;
+  --ff-mono: 'Geist Mono', 'SF Mono', ui-monospace, monospace;
+
+  /* Light · warm editorial */
+  --bg: #f5f1ea;
+  --bg-2: #ebe5d8;
+  --surface: #fffdf8;
+  --surface-2: #f9f5ec;
+  --ink: #1a1814;
+  --ink-2: #2c2823;
+  --muted: #6b655a;
+  --subtle: #98917f;
+  --line: #e4dfd1;
+  --line-2: #d6cfbc;
+
+  /* Accent (warm coral) + supporting */
+  --accent: oklch(0.62 0.14 35);
+  --accent-soft: oklch(0.95 0.05 50);
+  --accent-ink: oklch(0.32 0.10 30);
+  --positive: oklch(0.55 0.10 145);
+  --positive-soft: oklch(0.94 0.04 145);
+  --warning: oklch(0.68 0.13 75);
+  --warning-soft: oklch(0.95 0.06 80);
+  --danger: oklch(0.55 0.18 25);
+  --danger-soft: oklch(0.94 0.05 25);
+  --info: oklch(0.58 0.10 235);
+  --info-soft: oklch(0.94 0.03 235);
+
+  /* Spacing scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 48px;
+  --sp-9: 64px;
+
+  /* Radii */
+  --r-1: 4px;
+  --r-2: 8px;
+  --r-3: 12px;
+  --r-4: 16px;
+  --r-5: 20px;
+  --r-pill: 999px;
+
+  /* Density modifiers */
+  --row-h: 56px;
+  --pad-card: 20px;
+}
+
+[data-theme="dark"] {
+  --bg: #131210;
+  --bg-2: #1a1815;
+  --surface: #1c1a16;
+  --surface-2: #232019;
+  --ink: #f5f1e8;
+  --ink-2: #e8e2d3;
+  --muted: #a39c8b;
+  --subtle: #6b655a;
+  --line: #2d2a23;
+  --line-2: #3a362d;
+  --accent: oklch(0.72 0.14 35);
+  --accent-soft: oklch(0.30 0.08 35);
+  --accent-ink: oklch(0.85 0.10 40);
+  --positive: oklch(0.72 0.13 145);
+  --positive-soft: oklch(0.25 0.06 145);
+  --warning: oklch(0.78 0.13 80);
+  --warning-soft: oklch(0.28 0.06 80);
+  --danger: oklch(0.70 0.18 25);
+  --danger-soft: oklch(0.28 0.08 25);
+  --info: oklch(0.72 0.10 235);
+  --info-soft: oklch(0.27 0.05 235);
+}
+
+[data-density="compact"] {
+  --row-h: 44px;
+  --pad-card: 14px;
+}
+
+[data-density="roomy"] {
+  --row-h: 68px;
+  --pad-card: 28px;
+}
+
+/* Palette variants */
+[data-palette="ink"] {
+  --bg: #f4f3f0;
+  --bg-2: #e8e7e2;
+  --surface: #ffffff;
+  --surface-2: #f7f6f3;
+  --ink: #0a0a0a;
+  --ink-2: #1a1a1a;
+  --muted: #595959;
+  --subtle: #8a8a8a;
+  --line: #e2e0db;
+  --line-2: #c9c7c0;
+  --accent: oklch(0.45 0.18 270);
+  --accent-soft: oklch(0.94 0.04 270);
+  --accent-ink: oklch(0.30 0.15 270);
+}
+
+[data-palette="moss"] {
+  --bg: #f0efea;
+  --bg-2: #e5e3dc;
+  --accent: oklch(0.45 0.08 145);
+  --accent-soft: oklch(0.93 0.04 145);
+  --accent-ink: oklch(0.28 0.06 145);
+}
+
+[data-palette="rust"] {
+  --accent: oklch(0.55 0.16 35);
+  --accent-soft: oklch(0.93 0.06 40);
+  --accent-ink: oklch(0.32 0.12 30);
+}
+
+/* Type style helper */
+[data-type="modern"] {
+  --ff-display: 'Geist', system-ui, sans-serif;
+}
+[data-type="classic"] {
+  --ff-display: 'Instrument Serif', serif;
+  --ff-sans: 'Geist', system-ui, sans-serif;
+}
+
+/* Scoped reset for screens inside artboards */
+.psh {
+  font-family: var(--ff-sans);
+  color: var(--ink);
+  background: var(--bg);
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  font-variant-numeric: tabular-nums;
+}
+.psh *, .psh *::before, .psh *::after { box-sizing: border-box; }
+
+.psh-display { font-family: var(--ff-display); font-weight: 400; letter-spacing: -0.01em; }
+.psh-italic { font-style: italic; }
+.psh-mono { font-family: var(--ff-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.psh-eyebrow {
+  font-family: var(--ff-mono);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.psh-divider { height: 1px; background: var(--line); }
+
+.psh-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+}
+
+.psh-num { font-family: var(--ff-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+/* Buttons */
+.psh-btn {
+  font-family: var(--ff-sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border-radius: var(--r-pill);
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: background .12s, border-color .12s, color .12s;
+  line-height: 1;
+}
+.psh-btn-primary { background: var(--ink); color: var(--bg); }
+.psh-btn-primary:hover { background: var(--ink-2); }
+.psh-btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-2); }
+.psh-btn-ghost:hover { background: var(--surface-2); }
+.psh-btn-accent { background: var(--accent); color: white; }
+
+/* Progress bar */
+.psh-bar { height: 4px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.psh-bar > i { display: block; height: 100%; background: var(--ink); border-radius: 999px; }
+
+/* Tiny utility */
+.psh-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--ff-mono); font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--muted);
+  padding: 4px 8px; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--surface);
+}
+
+/* Scrollbar */
+.psh *::-webkit-scrollbar { display: none; }
+.psh * { scrollbar-width: none; }

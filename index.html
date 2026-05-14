@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Pasha Shu Trainer</title>
+  <meta name="description" content="Pasha Shu Trainer — твой любимый тренер всегда рядом. Online coaching: периодизация, силовая аналитика, видео-разбор, AI-ассистент." />
+
+  <link rel="stylesheet" href="tokens.css?v=4" />
+  <link rel="stylesheet" href="site.css?v=4" />
+
+  <style>
+    /* Authoritative inline overrides — survives external CSS caching */
+    @media (max-width: 1023px) {
+      .web-trainer-page .coach-rail { display: none !important; }
+    }
+    @media (min-width: 1024px) {
+      .web-trainer-topbar { display: none !important; }
+      .web-trainer-rail-wrap { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React + Babel (pinned) -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <!-- Frame deps used by shared screen code (IOSDevice / ChromeWindow are referenced by screen modules even when not used) -->
+  <script type="text/babel" src="ios-frame.jsx?v=3"></script>
+  <script type="text/babel" src="browser-window.jsx?v=3"></script>
+  <script type="text/babel" src="tweaks-panel.jsx?v=3"></script>
+
+  <!-- Project code: shared primitives + screen libraries + site app -->
+  <script type="text/babel" src="shared.jsx?v=3"></script>
+  <script type="text/babel" src="client-screens.jsx?v=3"></script>
+  <script type="text/babel" src="trainer-screens.jsx?v=3"></script>
+  <script type="text/babel" src="site-app.jsx?v=3"></script>
+</body>
+</html>
